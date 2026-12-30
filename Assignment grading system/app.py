@@ -239,7 +239,7 @@ def admin_dashboard():
     tab1, tab2, tab3, tab4 = st.tabs(
         [
             " Courses",
-            "‍ Lecturers",
+            " Lecturers",
             " Students",
             " View Courses"
         ]
@@ -419,7 +419,7 @@ def admin_dashboard():
 
 def lecturer_dashboard():
 
-    st.title("‍ Lecturer Dashboard")
+    st.title(" Lecturer Dashboard")
 
     stats = get_lecturer_stats()
 
