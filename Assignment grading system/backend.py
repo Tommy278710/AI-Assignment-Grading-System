@@ -417,7 +417,7 @@ def get_course_students(
     )
 
 
-print("✅ Backend Section 2 Loaded")
+print(" Backend Section 2 Loaded")
 
 # SECTION 3
 # FILE EXTRACTION + AI GRADING + ASSIGNMENTS + SUBMISSIONS
@@ -804,7 +804,7 @@ def override_grade(
     conn.commit()
 
 
-print("✅ Backend Section 3 Loaded")
+print(" Backend Section 3 Loaded")
 
 # SECTION 4
 # COMMENTS + ANALYTICS + EXPORTS + DEFAULT ADMIN
@@ -1122,5 +1122,5 @@ if initial_admin_username and initial_admin_password:
 
 conn.commit()
 
-print("✅ Backend Section 4 Loaded")
-print("✅ Backend.py v3 Ready")
+print(" Backend Section 4 Loaded")
+print(" Backend.py v3 Ready")
