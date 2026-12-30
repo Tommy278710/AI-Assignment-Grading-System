@@ -151,9 +151,7 @@ def verify_password(password, hashed_password):
     )
 
 
-# ==========================================================
 # USER REGISTRATION
-# ==========================================================
 
 def register_user(
     username,
@@ -208,9 +206,7 @@ def register_user(
         return False
 
 
-# ==========================================================
 # LOGIN
-# ==========================================================
 
 def login_user(
     username,
@@ -242,9 +238,7 @@ def login_user(
     return None
 
 
-# ==========================================================
 # GET USER
-# ==========================================================
 
 def get_user(username):
 
@@ -260,9 +254,7 @@ def get_user(username):
     return cursor.fetchone()
 
 
-# ==========================================================
 # GET USER BY ID
-# ==========================================================
 
 def get_user_by_id(user_id):
 
@@ -278,9 +270,7 @@ def get_user_by_id(user_id):
     return cursor.fetchone()
 
 
-# ==========================================================
 # COURSE FUNCTIONS
-# ==========================================================
 
 def add_course(
     course_code,
@@ -363,9 +353,7 @@ def get_course(course_id):
     return cursor.fetchone()
 
 
-# ==========================================================
 # ENROLLMENT FUNCTIONS
-# ==========================================================
 
 def enroll_student(
     student_id,
@@ -431,15 +419,11 @@ def get_course_students(
 
 print("✅ Backend Section 2 Loaded")
 
-# ==========================================================
 # SECTION 3
 # FILE EXTRACTION + AI GRADING + ASSIGNMENTS + SUBMISSIONS
-# ==========================================================
 
 
-# ==========================================================
 # PDF EXTRACTION
-# ==========================================================
 
 def extract_pdf_text(file_path):
 
@@ -466,9 +450,7 @@ def extract_pdf_text(file_path):
     return text
 
 
-# ==========================================================
 # DOCX EXTRACTION
-# ==========================================================
 
 def extract_docx_text(file_path):
 
@@ -492,9 +474,7 @@ def extract_docx_text(file_path):
     return text
 
 
-# ==========================================================
 # UNIVERSAL TEXT EXTRACTION
-# ==========================================================
 
 def extract_text(file_path):
 
@@ -512,9 +492,7 @@ def extract_text(file_path):
     return ""
 
 
-# ==========================================================
 # GEMINI AI GRADING
-# ==========================================================
 
 def grade_with_ai(
     course,
@@ -578,9 +556,7 @@ Return ONLY valid JSON:
         }
 
 
-# ==========================================================
 # ASSIGNMENT FUNCTIONS
-# ==========================================================
 
 def create_assignment(
     course_id,
@@ -658,9 +634,7 @@ def delete_assignment(
     conn.commit()
 
 
-# ==========================================================
 # SUBMISSION FUNCTIONS
-# ==========================================================
 
 def submit_assignment(
     assignment_id,
@@ -759,9 +733,7 @@ def get_student_submissions(
     )
 
 
-# ==========================================================
 # AI GRADE SUBMISSION
-# ==========================================================
 
 def grade_submission(
     submission_id,
@@ -834,15 +806,11 @@ def override_grade(
 
 print("✅ Backend Section 3 Loaded")
 
-# ==========================================================
 # SECTION 4
 # COMMENTS + ANALYTICS + EXPORTS + DEFAULT ADMIN
-# ==========================================================
 
 
-# ==========================================================
 # COMMENTS
-# ==========================================================
 
 def add_comment(
     assignment_id,
@@ -892,9 +860,7 @@ def get_comments(
     )
 
 
-# ==========================================================
 # ACTIVITY LOGS
-# ==========================================================
 
 def log_activity(
     user_id,
@@ -920,9 +886,7 @@ def log_activity(
     conn.commit()
 
 
-# ==========================================================
 # ADMIN ANALYTICS
-# ==========================================================
 
 def get_admin_stats():
 
@@ -951,9 +915,7 @@ def get_admin_stats():
     return stats
 
 
-# ==========================================================
 # LECTURER ANALYTICS
-# ==========================================================
 
 def get_lecturer_stats():
 
@@ -1002,9 +964,7 @@ def get_lecturer_stats():
     return stats
 
 
-# ==========================================================
 # STUDENT ANALYTICS
-# ==========================================================
 
 def get_student_stats(
     student_id
@@ -1058,9 +1018,7 @@ def get_student_stats(
     return stats
 
 
-# ==========================================================
 # GRADE DISTRIBUTION
-# ==========================================================
 
 def get_grade_distribution():
 
@@ -1076,9 +1034,7 @@ def get_grade_distribution():
     )
 
 
-# ==========================================================
 # SUBMISSION TREND
-# ==========================================================
 
 def get_submission_trend():
 
@@ -1097,9 +1053,7 @@ def get_submission_trend():
     )
 
 
-# ==========================================================
 # EXPORT GRADES
-# ==========================================================
 
 def export_grades():
 
@@ -1129,9 +1083,7 @@ def export_grades():
     return filename
 
 
-# ==========================================================
 # SEARCH SUBMISSIONS
-# ==========================================================
 
 def search_submissions(
     keyword
@@ -1151,9 +1103,7 @@ def search_submissions(
     )
 
 
-# ==========================================================
 # DEFAULT ADMIN ACCOUNT
-# ==========================================================
 
 cursor.execute(
     """
@@ -1178,9 +1128,7 @@ if admin is None:
     )
 
 
-# ==========================================================
 # FINAL DATABASE COMMIT
-# ==========================================================
 
 conn.commit()
 
