@@ -122,7 +122,7 @@ def login_page():
 
     with col2:
 
-        st.title("🎓 AI Assignment Grading System")
+        st.title(" AI Assignment Grading System")
 
         st.markdown(
             "### AI Assignment Evaluation"
@@ -172,23 +172,23 @@ def login_page():
     with st.sidebar:
 
         st.title(
-            "🎓 AI Evaluation"
+            " AI Evaluation"
         )
 
         st.markdown("---")
 
         st.write(
-            f"👤 {st.session_state.username}"
+            f" {st.session_state.username}"
         )
 
         st.write(
-            f"🔑 {st.session_state.role}"
+            f" {st.session_state.role}"
         )
 
         st.markdown("---")
 
         if st.button(
-            "🚪 Logout"
+            " Logout"
         ):
 
             st.session_state.logged_in = False
@@ -218,12 +218,12 @@ def navigation():
         student_dashboard()
 
 
-print("✅ App Section 2 Loaded")
+print(" App Section 2 Loaded")
 
 # 
 def admin_dashboard():
 
-    st.title("📊 Admin Dashboard")
+    st.title(" Admin Dashboard")
 
     stats = get_admin_stats()
 
@@ -242,10 +242,10 @@ def admin_dashboard():
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [
-            "📚 Courses",
-            "👨‍🏫 Lecturers",
-            "🎓 Students",
-            "📋 View Courses"
+            " Courses",
+            "‍ Lecturers",
+            " Students",
+            " View Courses"
         ]
     )
 
@@ -423,7 +423,7 @@ def admin_dashboard():
 
 def lecturer_dashboard():
 
-    st.title("👨‍🏫 Lecturer Dashboard")
+    st.title("‍ Lecturer Dashboard")
 
     stats = get_lecturer_stats()
 
@@ -442,10 +442,10 @@ def lecturer_dashboard():
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [
-            "📚 Assignments",
-            "➕ Create Assignment",
-            "📄 Submissions",
-            "📊 Analytics"
+            " Assignments",
+            " Create Assignment",
+            " Submissions",
+            " Analytics"
         ]
     )
 
@@ -594,7 +594,7 @@ def lecturer_dashboard():
                 )
 
                 st.write(
-                    f"📄 File: {submission[3]}"
+                    f" File: {submission[3]}"
                 )
 
                 st.text_area(
@@ -612,7 +612,7 @@ def lecturer_dashboard():
         st.markdown("---")
 
         st.subheader(
-            "🤖 AI Grading"
+            " AI Grading"
         )
 
         course_name = st.text_input(
@@ -771,7 +771,7 @@ def lecturer_dashboard():
 
                 st.error(str(e))
 
-    st.title("🎓 Student Dashboard")
+    st.title(" Student Dashboard")
 
     stats = get_student_stats(
         st.session_state.user_id
@@ -792,10 +792,10 @@ def lecturer_dashboard():
 
     tab1, tab2, tab3, tab4 = st.tabs(
         [
-            "📤 Submit Assignment",
-            "📄 My Submissions",
-            "💬 Comments",
-            "📈 Performance"
+            " Submit Assignment",
+            " My Submissions",
+            " Comments",
+            " Performance"
         ]
 
     with tab1:
