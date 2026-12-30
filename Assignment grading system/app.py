@@ -216,10 +216,6 @@ def navigation():
     elif role == "student":
 
         student_dashboard()
-
-
-print(" App Section 2 Loaded")
-
 # 
 def admin_dashboard():
 
