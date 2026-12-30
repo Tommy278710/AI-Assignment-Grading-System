@@ -477,6 +477,7 @@ def lecturer_dashboard():
                 st.error(str(e))
 
 
+    with tab2:
         st.subheader(
             "Create Assignment"
         )
@@ -793,6 +794,7 @@ def lecturer_dashboard():
             " Comments",
             " Performance"
         ]
+    )
 
     with tab1:
 
@@ -862,6 +864,7 @@ def lecturer_dashboard():
                     "Assignment Submitted Successfully"
                 )
 
+    with tab2:
         st.subheader(
             "My Submission History"
         )
