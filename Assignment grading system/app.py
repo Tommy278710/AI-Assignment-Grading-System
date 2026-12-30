@@ -1,5 +1,6 @@
 
 import streamlit as st
+from werkzeug.utils import secure_filename
 import pandas as pd
 import plotly.express as px
 import os
@@ -840,9 +841,10 @@ def lecturer_dashboard():
                     exist_ok=True
                 )
 
+                safe_name = secure_filename(uploaded_file.name)
                 save_path = os.path.join(
                     "uploads",
-                    uploaded_file.name
+                    safe_name
                 )
 
                 with open(
