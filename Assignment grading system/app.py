@@ -245,7 +245,7 @@ def admin_dashboard():
         ]
     )
 
-
+    with tab1:
         st.subheader(
             "Create New Course"
         )
