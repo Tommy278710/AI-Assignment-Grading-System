@@ -1,90 +1,54 @@
-#  AI Assignment Grading System
+# AI Assignment Grading System
 
-An AI-powered academic assignment grading system designed to assist lecturers in evaluating student submissions using customizable marking guides, rubrics, and intelligent automated assessment workflows.
+An academic assessment application that explores the use of artificial intelligence to assist lecturers with evaluating student assignments against marking guides and rubrics.
 
-The system aims to reduce the time and effort required for manual grading while providing a structured and consistent approach to evaluating student assignments.
+The system is intended to support the grading process. It does not replace the lecturer's responsibility to review submissions and approve final marks.
 
----
+## Overview
 
-##  Project Overview
+Lecturers can manage courses and assignments, provide assessment criteria and review grading results. Students can access assigned courses and submit their work. The application uses AI-assisted evaluation to produce structured feedback based on the supplied marking guide.
 
-Manual assignment grading can be time-consuming, especially when lecturers need to evaluate a large number of student submissions using detailed marking schemes.
+## Main Capabilities
 
-The **AI Assignment Grading System** explores how Artificial Intelligence and Large Language Models (LLMs) can be used to support the academic assessment process.
+### Lecturer
 
-The platform allows lecturers to define or generate marking guides and rubrics, while students can submit their assignments for evaluation.
-
-The system analyzes submitted work against the specified assessment criteria and produces structured grading results that can assist lecturers in reviewing student performance.
-
-> **Note:** The system is designed as an AI-assisted grading tool. Final academic decisions and grades should remain under the supervision of qualified educators.
-
----
-
-##  Key Features
-
-###  Lecturer Features
-
-- Create and manage courses
-- View assigned courses
-- Manage student submissions
-- Create assignment tasks
-- Upload marking guides
-- Generate marking guides and rubrics with AI
-- Define assessment criteria
-- Evaluate student submissions
-- Review AI-generated grading results
+- Manage assigned courses
+- Create assignments
+- Provide marking guides and rubrics
+- Review submitted work
+- Inspect AI-generated assessment results
 - Track student performance
 
-###  Student Features
+### Student
 
-- Create a student account
 - Access assigned courses
 - View available assignments
-- Submit assignments
-- Upload assignment documents
-- View grading results where permitted
+- Submit assignment documents
+- Review results where access is enabled
 
-###  Admin Features
+### Administrator
 
-- Manage system users
-- Add and manage courses
+- Manage users and courses
 - Assign lecturers to courses
-- Manage platform data
-- Monitor system activities
+- Maintain platform records
 
----
+## Assessment Process
 
-## AI-Powered Assessment
+1. A lecturer creates an assignment.
+2. The lecturer supplies the marking guide or rubric.
+3. A student submits an assignment.
+4. The system processes the submission.
+5. AI-assisted evaluation compares the work with the assessment criteria.
+6. The lecturer reviews the generated score and feedback before confirming a final result.
 
-The system integrates Artificial Intelligence to assist with the assignment evaluation process.
+## Technology
 
-A lecturer can provide a marking guide or rubric that defines the expected assessment criteria.
+The repository includes an AI-assisted grading application. Refer to the source files and dependency configuration for the exact framework and model integration used in the current version.
 
-The AI system then uses the provided criteria to analyze student submissions and generate structured evaluation results.
+## Responsible Use
 
-```text
-Assignment Submission
-        │
-        ▼
-Document Processing
-        │
-        ▼
-Text Extraction
-        │
-        ▼
-Marking Guide / Rubric
-        │
-        ▼
-AI-Powered Evaluation
-        │
-        ▼
-Criteria-Based Assessment
-        │
-        ▼
-Score & Feedback Generation
-        │
-        ▼
-Lecturer Review
-        │
-        ▼
-Final Result
+Automated grading can make mistakes, particularly when submissions contain unusual formatting, ambiguous answers or subject-specific reasoning. Generated scores and feedback should be reviewed by a qualified lecturer before they are treated as final.
+
+## Repository
+
+[View source code](https://github.com/Tommy278710/AI-Assignment-Grading-System)
