@@ -1,90 +1,76 @@
-# 🎓 AI Assignment Grading System
+# AI Assignment Grading System
 
-An AI-powered academic assignment grading system designed to assist lecturers in evaluating student submissions using customizable marking guides, rubrics, and intelligent automated assessment workflows.
+A Streamlit application for managing courses, assignments and student submissions. Lecturers can assess submitted work against a marking guide and review the feedback produced by the configured Gemini model.
 
-The system aims to reduce the time and effort required for manual grading while providing a structured and consistent approach to evaluating student assignments.
+## Features
 
----
+- Administrator tools for managing users and courses
+- Lecturer tools for creating assignments and reviewing submissions
+- Student account and submission workflow
+- Assignment instructions and marking rubrics
+- AI-assisted assessment and feedback
+- Manual grade review and adjustment
+- Course and submission analytics
+- CSV grade export
 
-## 🚀 Project Overview
+## Technology
 
-Manual assignment grading can be time-consuming, especially when lecturers need to evaluate a large number of student submissions using detailed marking schemes.
+- Python
+- Streamlit
+- SQLite
+- Pandas and Plotly
+- bcrypt for password hashing
+- Google Gemini API
+- PyPDF2 and python-docx for document extraction
 
-The **AI Assignment Grading System** explores how Artificial Intelligence and Large Language Models (LLMs) can be used to support the academic assessment process.
+## Requirements
 
-The platform allows lecturers to define or generate marking guides and rubrics, while students can submit their assignments for evaluation.
+Use Python 3.11 or another Python version supported by the installed dependencies.
 
-The system analyzes submitted work against the specified assessment criteria and produces structured grading results that can assist lecturers in reviewing student performance.
+## Installation
 
-> **Note:** The system is designed as an AI-assisted grading tool. Final academic decisions and grades should remain under the supervision of qualified educators.
+Open a terminal in this directory and create a virtual environment:
 
----
+```bash
+python -m venv .venv
+```
 
-## ✨ Key Features
+On Windows:
 
-### 👨‍🏫 Lecturer Features
+```powershell
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-- Create and manage courses
-- View assigned courses
-- Manage student submissions
-- Create assignment tasks
-- Upload marking guides
-- Generate marking guides and rubrics with AI
-- Define assessment criteria
-- Evaluate student submissions
-- Review AI-generated grading results
-- Track student performance
+On macOS or Linux:
 
-### 👨‍🎓 Student Features
+```bash
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-- Create a student account
-- Access assigned courses
-- View available assignments
-- Submit assignments
-- Upload assignment documents
-- View grading results where permitted
+Copy `.env.example` to `.env` and set the Gemini API key and initial administrator credentials. Use a strong password and do not commit the real `.env` file.
 
-### 👨‍💼 Admin Features
+Start the application:
 
-- Manage system users
-- Add and manage courses
-- Assign lecturers to courses
-- Manage platform data
-- Monitor system activities
+```bash
+streamlit run app.py
+```
 
----
+## Initial Administrator
 
-## 🤖 AI-Powered Assessment
+The backend creates an initial administrator only when both `INITIAL_ADMIN_USERNAME` and `INITIAL_ADMIN_PASSWORD` are present in the environment. Remove these variables after the first account has been created.
 
-The system integrates Artificial Intelligence to assist with the assignment evaluation process.
+## AI Assessment
 
-A lecturer can provide a marking guide or rubric that defines the expected assessment criteria.
+The application uses the Gemini API to assist with grading. The API key is read from `GEMINI_API_KEY`. If the key is not configured, AI grading will not be available.
 
-The AI system then uses the provided criteria to analyze student submissions and generate structured evaluation results.
+Generated marks and feedback require lecturer review. The application should not be used as the sole authority for academic decisions.
 
-```text
-Assignment Submission
-        │
-        ▼
-Document Processing
-        │
-        ▼
-Text Extraction
-        │
-        ▼
-Marking Guide / Rubric
-        │
-        ▼
-AI-Powered Evaluation
-        │
-        ▼
-Criteria-Based Assessment
-        │
-        ▼
-Score & Feedback Generation
-        │
-        ▼
-Lecturer Review
-        │
-        ▼
-Final Result
+## Database
+
+The application stores users, courses, assignments, submissions and related records in a local SQLite database named `lms.db`. Back up this file before moving or replacing the application.
+
+## Repository
+
+[View source code](https://github.com/Tommy278710/AI-Assignment-Grading-System)
