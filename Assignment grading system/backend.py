@@ -14,7 +14,7 @@ from PyPDF2 import PdfReader
 from docx import Document
 
 
-ad_dotenv()
+load_dotenv()
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
@@ -36,7 +36,7 @@ conn = sqlite3.connect(
 cursor = conn.cursor()
 
 
-.execute("""
+cursor.execute("""
 CREATE TABLE IF NOT EXISTS users(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username TEXT UNIQUE,
@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS enrollments(
 """)
 
 
-sor.execute("""
+cursor.execute("""
 CREATE TABLE IF NOT EXISTS assignments(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     course_id INTEGER,
@@ -1103,29 +1103,19 @@ def search_submissions(
     )
 
 
-# DEFAULT ADMIN ACCOUNT
+# Create an initial administrator only when credentials are supplied
+initial_admin_username = os.getenv("INITIAL_ADMIN_USERNAME")
+initial_admin_password = os.getenv("INITIAL_ADMIN_PASSWORD")
 
-cursor.execute(
-    """
-    SELECT *
-    FROM users
-    WHERE username='admin'
-    """
-)
+if initial_admin_username and initial_admin_password:
+    existing_admin = get_user(initial_admin_username)
 
-admin = cursor.fetchone()
-
-if admin is None:
-
-    register_user(
-        username="admin",
-        password="admin123",
-        role="admin"
-    )
-
-    print(
-        "✅ Default Admin Created"
-    )
+    if existing_admin is None:
+        register_user(
+            username=initial_admin_username,
+            password=initial_admin_password,
+            role="admin"
+        )
 
 
 # FINAL DATABASE COMMIT
